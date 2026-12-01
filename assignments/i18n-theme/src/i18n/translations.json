@@ -1,0 +1,52 @@
+{
+  "es": {
+    "nav": { "home": "Inicio", "about": "Acerca", "curriculum": "Qualification"},
+    "greeting": "Hola 👋",
+    "language": "Idioma",
+    "themeLight": "Cambiar a Claro",
+    "themeDark": "Cambiar a Oscuro",
+    "home": { "title": "Página de inicio", "content": "Esta es la versión en español." },
+    "about": { "title": "Acerca de", "content": "Información de la app (ES)." },
+    "curriculum": { "title": "Curriculum", "content": "Yo no treballo B)." }
+  },
+  "en": {
+    "nav": { "home": "Home", "about": "About", "curriculum": "Qualification"},
+    "greeting": "Hello 👋",
+    "language": "Language",
+    "themeLight": "Switch to Light",
+    "themeDark": "Switch to Dark",
+    "home": { "title": "Home Page", "content": "This is the English version." },
+    "about": { "title": "About", "content": "App information (EN)." },
+    "curriculum": { "title": "Curriculum", "content": "Yo no treballo B)." }
+  },
+  "fr": {
+    "nav": { "home": "Accueil", "about": "À propos", "curriculum": "Qualification"},
+    "greeting": "Bonjour 👋",
+    "language": "Langue",
+    "themeLight": "Passer en clair",
+    "themeDark": "Passer en sombre",
+    "home": { "title": "Page d’accueil", "content": "Ceci est la version française." },
+    "about": { "title": "À propos", "content": "Infos de l’app (FR)." },
+    "curriculum": { "title": "Curriculum", "content": "Yo no treballo B)." }
+  },
+  "de": {
+    "nav": { "home": "Start", "about": "Über", "curriculum": "Qualification"},
+    "greeting": "Hallo 👋",
+    "language": "Sprache",
+    "themeLight": "Wechsel zu Hell",
+    "themeDark": "Wechsel zu Dunkel",
+    "home": { "title": "Startseite", "content": "Das ist die deutsche Version." },
+    "about": { "title": "Über", "content": "App-Informationen (DE)." },
+    "curriculum": { "title": "Curriculum", "content": "Yo no treballo B)." }
+  },
+  "ca": {
+    "nav": { "home": "Inici", "about": "Quant a", "curriculum": "Qualification"},
+    "greeting": "Hola 👋",
+    "language": "Idioma",
+    "themeLight": "Canviar a Clar",
+    "themeDark": "Canviar a Fosc",
+    "home": { "title": "Pàgina d'inici", "content": "Aquesta és la versió en català." },
+    "about": { "title": "Quant a", "content": "Informació de l'app (CA)." },
+    "curriculum": { "title": "Curriculum", "content": "Yo no treballo B).", "footer": "ads" }
+}
+}

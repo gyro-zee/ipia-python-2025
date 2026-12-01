@@ -1,0 +1,13 @@
+{% extends "Formulario_APP/base.html" %}
+
+{% block title %}Titulo{% endblock %}
+
+{% block content %}
+
+    <h1>Formulario</h1>
+    <p>Gracias {{nombre}} por mandarme un precioso email</p>
+    
+    {% empty %}
+        <p>No hay publicaciones todavía.</p>
+    {% endfor %}
+{% endblock %}

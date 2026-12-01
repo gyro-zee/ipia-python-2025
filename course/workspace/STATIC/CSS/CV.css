@@ -1,0 +1,174 @@
+/* Asegura que HTML y BODY ocupen toda la altura de la ventana */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* Evita el scroll general de la página */
+}
+
+/* Contenedor principal para el layout flex de altura completa */
+.main-container {
+    height: 100%; /* Ocupa el 100% del alto del body */
+    display: flex; /* Convierte este div en un contenedor flexbox */
+    box-sizing: border-box; /* Asegura el cálculo de caja consistente */
+}
+
+.col-a {
+    width: 23%; /* Ancho fijo para la columna A */
+    display: flex; /* Convierte la columna A en un contenedor flex para su contenido */
+    flex-direction: column; /* Apila el contenido verticalmente */
+    box-sizing: border-box; /* Asegura el cálculo de caja consistente */
+}
+
+.col-b {
+    width: 77%; /* Ancho fijo para la columna B */
+    display: flex; /* Convierte la columna B en un contenedor flex para su contenido */
+    flex-direction: column; /* Apila el contenido verticalmente */
+    box-sizing: border-box; /* Asegura el cálculo de caja consistente */
+
+}
+
+/* Contenido dentro de cada columna que debe tener scroll */
+.scrollable-content {
+    flex-grow: 1; /* Permite que este div crezca y ocupe todo el espacio vertical disponible en su columna */
+    overflow-y: auto; /* ¡Habilita el scroll vertical cuando el contenido se desborde! */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    /* align-items: center; */
+}
+
+/* Estilos para la barra de desplazamiento en navegadores WebKit */
+.scrollable-content::-webkit-scrollbar {
+    width: 12px; /* Ancho de la barra de desplazamiento vertical */
+    height: 12px; /* Altura de la barra de desplazamiento horizontal */
+}
+
+/* Fondo de la barra de desplazamiento */
+.scrollable-content::-webkit-scrollbar-track {
+    background: #f1f1f1; /* Un color de fondo suave */
+    border-radius: 10px; /* Bordes redondeados para el track */
+}
+
+/* El "pulgar" o "thumb" que se mueve */
+.scrollable-content::-webkit-scrollbar-thumb {
+    background: #888; /* Color del thumb */
+    border-radius: 10px; /* Bordes redondeados para el thumb */
+    border: 3px solid #f1f1f1; /* Un borde para que parezca más delgado y flotante */
+}
+
+/* Estado hover del thumb */
+.scrollable-content::-webkit-scrollbar-thumb:hover {
+    background: #555; /* Color del thumb al pasar el ratón por encima */
+}
+
+/* Opcional: Estilo para las esquinas (cuando hay scroll vertical y horizontal) */
+.scrollable-content::-webkit-scrollbar-corner {
+    background: #f1f1f1;
+}
+
+.barra-lateral{
+    background: #040b14;
+    text-align: center;
+}
+
+.barra-principal{
+    background: white;
+}
+
+.iconos {
+    gap: 8px;
+}
+
+.iconos a{
+    background-color: #1e242c;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    align-content: center;
+}
+
+i{
+    color: white;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+.nombre-nav{
+    font-family: 'Raleway', sans-serif;
+    font-size: 20px;
+    margin: 0;
+    font-weight: 700;
+    color: white;
+}
+
+.botones-nav{
+    font-family: "Poppins", sans-serif;
+    align-self: flex-start;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.botones-nav a{
+    display: flex;
+    width: 100%;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 400;
+    text-decoration: none;
+    color: rgb(187, 187, 187);
+    padding: 15px 10px;
+}
+
+.botones-nav a i{
+    min-width: 20px;
+    height: 30px;
+    margin-right: 10px;
+    color: rgb(187, 187, 187);
+    font-size: 20px;
+}
+
+.botones-nav a:hover{
+    color: white;
+    transition: 0.2s ease;
+}
+
+.botones-nav a:hover i {
+    color: rgb(62, 168, 255);
+    transition: 0.2 ease;
+}
+
+h2{
+    align-self: flex-start;
+    width: 100%;
+    font-size: 32px;
+}
+
+.barra-principal h2{
+    display: block;
+    margin-block-start: 0.83em;
+    margin-block-end: 0.83em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    unicode-bidi: isolate;
+}
+
+section {
+    display: block;
+    unicode-bidi: isolate;
+}
+
+section, .section {
+    color: rgb(0, 0, 0);
+    background-color: rgb(255, 255, 255);
+    padding: 5px 0;
+    overflow: clip;
+}
+
+.hero{
+    width: 100%;
+    height: 100vw;
+    background-image: url(../IMG/Wallpaper/aurora2.jpg);
+    background-color: aqua;
+}

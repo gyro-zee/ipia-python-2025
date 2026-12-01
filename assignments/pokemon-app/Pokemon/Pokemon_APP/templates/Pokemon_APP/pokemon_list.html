@@ -1,0 +1,33 @@
+{% extends "Pokemon_APP/base.html" %}
+
+{% block title %}Pokemon List{% endblock %}
+
+{% block content %}
+    <h2>Lista Completa de Pokémon</h2>
+    <br></br>
+    <div class="pokemon-list-inline">
+        {% for pokemon in pokemon_list %}
+            <div class="pokemon-item-inline">
+            <div class="pokemon-pokedex-title"><div class="pokemon-pokedex-num">{{pokemon.pokedex_number}}</div> {{ pokemon.name }}</div>
+            <hr>
+            <div><span>{{ pokemon.japanese_name }}</span></div>
+            <div><span>{{ pokemon.classification }}</span></div>
+            <div>
+            <div>
+                {% for type_obj in pokemon.types.all %}
+                    <span>{{ type_obj.name }}{% if not forloop.last %}, {% endif %}</span> 
+                {% endfor %}
+            </div>
+                <span class="boldy">Legendario: </span>
+                {% if pokemon.is_legendary %}
+                    <span>✅</span> {% else %}
+                    <span>❌</span> {% endif %}
+            </div>
+            </div>
+            <br></br>
+
+        {% empty %}
+            <p>No hay publicaciones todavía.</p>
+        {% endfor %}
+    </div> 
+{% endblock %}

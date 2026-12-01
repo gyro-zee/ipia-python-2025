@@ -1,0 +1,129 @@
+{% extends "Pokemon_APP/base.html" %}
+
+{% block title %}Bienvenido a la Pokédex{% endblock %}
+
+{% block content %}
+
+{# Estilos específicos para esta página de inicio. Se usan las variables CSS globales. #}
+<style>
+    .hero-section {
+        text-align: center;
+        padding: var(--spacing-xl) var(--spacing-md);
+        background-color: var(--color-bg-card);
+        border-radius: var(--spacing-md);
+        margin-bottom: var(--spacing-xl);
+        border: 1px solid var(--color-border);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .hero-section h1 {
+        font-size: 2.8rem;
+        color: var(--color-text-dark);
+        margin-bottom: var(--spacing-sm);
+        font-weight: 700;
+    }
+    .hero-section p {
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin: 0 auto var(--spacing-lg);
+    }
+    .hero-actions {
+        display: flex;
+        justify-content: center;
+        gap: var(--spacing-md);
+        flex-wrap: wrap;
+    }
+    /* Estilo para un botón secundario usando el color de acento */
+    .btn-accent {
+        background-color: rgb(255, 94, 94)    ;
+        color: var(--color-text-light);
+        padding: var(--spacing-sm) var(--spacing-md);
+        border-radius: var(--spacing-sm);
+        font-size: 1.05em;
+        font-weight: bold;
+        text-decoration: none;
+        transition: background-color 0.2s, transform 0.2s;
+    }
+    .btn-accent:hover {
+        background-color: #ffb300; /* Azul más oscuro */
+        transform: scale(1.05);
+    }
+    
+    .features-title {
+        text-align: center;
+        font-size: 2.2rem;
+        margin-bottom: var(--spacing-lg);
+        color: var(--color-text-dark);
+    }
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: var(--spacing-lg);
+    }
+    /* Reutilizamos y extendemos el estilo de las tarjetas */
+    .feature-card {
+        padding: var(--spacing-lg);
+        background-color: var(--color-bg-card);
+        border: 1px solid var(--color-border);
+        border-radius: var(--spacing-sm);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+    .feature-card h3 {
+        color: white;
+        margin-bottom: var(--spacing-sm);
+        font-size: 1.4rem;
+    }
+    .feature-card p {
+        margin-bottom: var(--spacing-md);
+    }
+    .feature-card a {
+        color: rgb(255, 128, 128);
+        text-decoration: none;
+        font-weight: bold;
+    }
+    .feature-card a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<section class="hero-section">
+    <h1>Tu Aventura Pokémon Comienza Aquí</h1>
+    <p>Explora la Pokédex, descubre información detallada sobre tipos y habilidades, y crea tus propios Pokémon.</p>
+    <div class="hero-actions">
+        <a href="{% url 'pokemon_identifier' %}" class="btn-accent">Explorar Pokédex</a>
+        
+        <a href="{% url 'create_pokemon' %}" class="btn-accent">Crear un Pokémon</a>
+    </div>
+</section>
+
+<section class="features-section">
+    <h2 class="features-title">Herramientas a tu Disposición</h2>
+    <div class="features-grid">
+        
+        <div class="feature-card">
+            <h3>🔎 Pokédex Completa</h3>
+            <p>Busca y encuentra información detallada de cientos de Pokémon, incluyendo sus estadísticas y características.</p>
+            <a href="{% url 'pokemon_identifier' %}">Ir a la Pokédex &rarr;</a>
+        </div>
+        
+        <div class="feature-card">
+            <h3>💧 Análisis de Tipos</h3>
+            <p>Aprende sobre las fortalezas, debilidades e inmunidades de cada tipo elemental para dominar el combate.</p>
+            <a href="{% url 'type_identifier' %}">Explorar Tipos &rarr;</a>
+        </div>
+
+        <div class="feature-card">
+            <h3>⚡ Biblioteca de Habilidades</h3>
+            <p>Domina las habilidades únicas que definen a cada combatiente y cambian el rumbo de las batallas.</p>
+            <a href="{% url 'abilities_identifier' %}">Consultar Habilidades &rarr;</a>
+        </div>
+        
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,17 @@
+# Dependencias y archivos generados
+node_modules/
+dist/
+build/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Bases de datos y secretos locales
+db.sqlite3
+.env
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

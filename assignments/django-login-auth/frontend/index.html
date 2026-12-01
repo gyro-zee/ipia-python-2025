@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Librería API - Demo</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <h1>📚 Librería API - Django REST + JWT</h1>
+    <!-- LOGIN -->
+    <section id="login-section">
+        <h2>Iniciar sesión</h2>
+        <input type="text" id="username" placeholder="Usuario">
+        <input type="password" id="password" placeholder="Contraseña">
+        <button id="login-btn">Entrar</button>
+        <p id="login-msg"></p>
+    </section>
+    <!-- LISTA DE LIBROS -->
+    <section id="books-section" class="hidden">
+        <h2>Lista de Libros</h2>
+        <button id="load-books">🔄 Cargar Libros</button>
+        <ul id="book-list"></ul>
+        <!-- NUEVO LIBRO -->
+        <h3>Agregar Libro</h3>
+        <input type="text" id="titulo" placeholder="Título">
+        <input type="text" id="autor" placeholder="Autor">
+        <input type="text" id="genero" placeholder="Género">
+        <input type="date" id="publicado">
+        <input type="number" id="precio" placeholder="Precio">
+        <button id="add-book">➕ Agregar</button>
+        <p id="add-msg"></p>
+    </section>
+    <script src="main.js"></script>
+</body>
+
+</html>

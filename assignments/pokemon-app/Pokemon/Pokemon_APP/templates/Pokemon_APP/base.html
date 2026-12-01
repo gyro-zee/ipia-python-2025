@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Pokemon APP{% endblock %}</title>
+    <link href="{% static 'Pokemon_APP/style.css' %}" rel="stylesheet">
+
+</head>
+<body>
+    <header class="app-header">
+        <nav>
+            <ul class="nav-list">
+                <li class="nav-item"><a href="{% url 'home_identifier' %}">Home</a></li>
+
+                <li class="nav-item"><a href="{% url 'pokemon_identifier' %}">🔎 Lista Pokemons</a></li>
+                <li class="nav-item"><a href="{% url 'type_identifier' %}">🔎 Lista Tipos</a></li>
+                <li class="nav-item"><a href="{% url 'abilities_identifier' %}">🔎 Lista Habilidades</a></li>
+                
+                <li class="nav-item"><a href="{% url 'create_pokemon' %}">➕ Crear Pokemon</a></li>
+                <li class="nav-item"><a href="{% url 'create_type' %}">➕ Crear Tipos</a></li>
+                <li class="nav-item"><a href="{% url 'create_ability' %}">➕ Crear Habilidades</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="app-main">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2025 - Pokemon</p>
+    </footer>
+
+</body>
+</html>

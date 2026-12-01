@@ -1,0 +1,15 @@
+{% extends "Formulario_APP/base.html" %}
+
+{% block title %}Titulo{% endblock %}
+
+{% block content %}
+
+    <h1>Formulario de contacto</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Enviar</button>
+    </form>
+
+{% endblock %}

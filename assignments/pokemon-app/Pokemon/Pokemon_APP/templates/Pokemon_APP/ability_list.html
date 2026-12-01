@@ -1,0 +1,17 @@
+{% extends "Pokemon_APP/base.html" %}
+
+{% block title %}Ability List{% endblock %}
+
+{% block content %}
+    <h2>Lista de Habilidades</h2>
+    <br>
+    <br>
+    <div>
+        {% for ability in ability_list %}
+            <div class="pokemon-item-inlinetwo">
+                    <div class="pokemon-type-num">{{ forloop.counter }}</div> {{ ability.name }}
+            </div>
+        {% empty %}
+            <li><p>No hay habilidades para mostrar.</p></li> {% endfor %}
+    </div>
+{% endblock %}

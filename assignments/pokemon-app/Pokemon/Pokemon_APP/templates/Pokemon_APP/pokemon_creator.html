@@ -1,0 +1,99 @@
+{% extends "Pokemon_APP/base.html" %}
+
+{% block title %}Pokemon Creator{% endblock %}
+
+{% block content %}
+    <div class="pokemon-form-container">
+        <h2>Crear Nuevo Pokemon</h2>
+        <form method="post">
+            {% csrf_token %} 
+
+            {% if form.errors %}
+                <div class="alert alert-danger">
+                    Por favor, corrige los errores.
+                </div>
+            {% endif %}
+
+            <h3 class="form-section-title">Tipos y Habilidades</h3>
+            
+            <div class="form-group">
+                <label for="{{ form.types.id_for_label }}">Tipos:</label>
+                {{ form.types }}
+                <div class="create-link-wrapper">
+                </div>
+                {{ form.types.errors }}
+            </div>
+            
+            <div class="form-group">
+                <label for="{{ form.abilities.id_for_label }}">Habilidades:</label>
+                {{ form.abilities }}
+                <div class="create-link-wrapper">
+                </div>
+                {{ form.abilities.errors }}
+            </div>
+            
+            <h3 class="form-section-title">Estadísticas Base</h3>
+            
+            <div class="form-group">
+                <label for="{{ form.base_total.id_for_label }}">{{ form.base_total.label }}:</label>
+                {{ form.base_total }}
+                {{ form.base_total.errors }}
+            </div>
+            
+            <div class="stat-grid">
+                
+                <div class="form-group stat-item">
+                    <label for="{{ form.hp.id_for_label }}">{{ form.hp.label }}:</label>
+                    {{ form.hp }}
+                    {{ form.hp.errors }}
+                </div>
+
+                <div class="form-group stat-item">
+                    <label for="{{ form.attack.id_for_label }}">{{ form.attack.label }}:</label>
+                    {{ form.attack }}
+                    {{ form.attack.errors }}
+                </div>
+
+                <div class="form-group stat-item">
+                    <label for="{{ form.defense.id_for_label }}">{{ form.defense.label }}:</label>
+                    {{ form.defense }}
+                    {{ form.defense.errors }}
+                </div>
+
+                <div class="form-group stat-item">
+                    <label for="{{ form.sp_attack.id_for_label }}">{{ form.sp_attack.label }}:</label>
+                    {{ form.sp_attack }}
+                    {{ form.sp_attack.errors }}
+                </div>
+
+                <div class="form-group stat-item">
+                    <label for="{{ form.sp_defense.id_for_label }}">{{ form.sp_defense.label }}:</label>
+                    {{ form.sp_defense }}
+                    {{ form.sp_defense.errors }}
+                </div>
+
+                <div class="form-group stat-item">
+                    <label for="{{ form.speed.id_for_label }}">{{ form.speed.label }}:</label>
+                    {{ form.speed }}
+                    {{ form.speed.errors }}
+                </div>
+            </div>
+            <h3 class="form-section-title">Datos Generales y Físicos</h3>
+
+            {% for field in form %}
+                {% if field.name != 'types' and field.name != 'abilities' and field.name != 'base_total' and field.name != 'hp' and field.name != 'attack' and field.name != 'defense' and field.name != 'sp_attack' and field.name != 'sp_defense' and field.name != 'speed' %}
+                    <div class="form-group">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}:</label>
+                        {{ field }}
+                        {% if field.help_text %}
+                            <small>{{ field.help_text }}</small>
+                        {% endif %}
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary">Crear Pokémon</button>
+        </form>
+    </div>
+{% endblock %}
